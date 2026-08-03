@@ -1,6 +1,6 @@
 # 仓库初始化、目录设计与 dual4090 只读快照
 
-状态：进行中
+状态：已冻结
 
 ## 目标
 
@@ -90,9 +90,12 @@ GPU 容器 smoke 已通过。
 远端运行副本只用于 fetch/pull 和执行，不作为开发/推送来源。远端临时脚本和 bundle 已
 删除；`data/`、`runs/` 仍为空，无环境安装、数据下载或 GPU 任务。
 
-完成一次真实的“本地 push → 远端 `pull --ff-only`”后冻结本里程碑。下一篇记录从
-EmbodiChain/容器安装和真实 `click_bell` headless smoke 开始；该里程碑内的安装修复
-继续写在同一篇新记录，而不按每次命令拆分。
+端到端同步以控制仓库 commit `93a622372fd6ab6ea47528abf131f20a2fb1c8b5` 验收：本地
+push 到 GitHub 后，dual4090 通过 SSH 执行 `pull --ff-only origin main`，从 `fc59b3c`
+快进到 `93a6223`；本地 HEAD、`origin/main` 和远端 HEAD 完全一致，远端工作树干净。
+
+初始化里程碑至此冻结。下一篇记录从 EmbodiChain/容器安装和真实 `click_bell` headless
+smoke 开始；该里程碑内的安装修复继续写在同一篇新记录，而不按每次命令拆分。
 
 ## 结论
 
