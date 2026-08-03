@@ -8,14 +8,16 @@
 - [ ] 完成报名；成员名单提交前人工确认。
 - [ ] 发送并保存[规则确认邮件](organizer-questions.md)的回复。
 - [x] 本地官方平台固定为 `56c4f4c8a77ae6004b64d92696cdf9c909761987`。
-- [ ] 为本控制仓库和官方平台配置私有 `origin`；官方仓库继续名为 `upstream`。
+- [ ] 为本控制仓库配置私有 `origin`；为平台工作树配置
+  `origin=用户 fork`、`upstream=官方仓库`。
 
 门：任务数、提交限制、评分/计时和官方运行资源中的未知项有书面记录；不等待全部回复也可
 做本地 smoke，但不据此承诺最终方案。
 
 ## M1：远端隔离环境与单 episode 仿真
 
-1. 将两个本地仓库同步到 `/data/RoboSyn` 和 `/data/RoboSynChallenge`。
+1. 创建 `/data/RoboSyn/{control,platform,data,runs}`，将两个本地仓库分别同步到
+   `control/` 和 `platform/`。
 2. 单独 clone `EmbodiChain` 并固定 `v0.2.3`；不改现有 OpenPI/Isaac/TRONCamp 环境。
 3. 优先使用官方 `dexforce/embodichain:ubuntu22.04-cuda12.8` 容器，镜像和 HTTP
    `extra-index-url` 先记录 digest/实际下载来源。
@@ -71,7 +73,7 @@
 ## run root 最低合同
 
 ```text
-/data/robosyn_runs/<task>-<policy>-<stage>-YYYYMMDD-rN/
+/data/RoboSyn/runs/<task>-<policy>-<stage>-YYYYMMDD-rN/
 ├── protocol.txt
 ├── manifests/
 ├── scripts/

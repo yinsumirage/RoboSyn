@@ -19,7 +19,7 @@ echo '# tmux'
 tmux list-sessions 2>/dev/null || true
 
 echo '# repositories'
-for repo in /data/RoboSyn /data/RoboSynChallenge /home/user/code/openpi; do
+for repo in /data/RoboSyn/control /data/RoboSyn/platform /home/user/code/openpi; do
   if [[ -d "$repo/.git" ]]; then
     echo "## $repo"
     git -C "$repo" status --short --branch | sed -n '1,20p'
