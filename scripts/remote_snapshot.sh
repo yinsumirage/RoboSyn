@@ -12,6 +12,10 @@ free -h
 df -h / /data
 nvidia-smi --query-gpu=index,name,memory.total,memory.used,utilization.gpu,pstate --format=csv,noheader
 
+echo '# docker'
+docker version --format 'client={{.Client.Version}} server={{.Server.Version}}'
+docker info --format 'default_runtime={{.DefaultRuntime}} runtimes={{range $name, $_ := .Runtimes}}{{$name}} {{end}}'
+
 echo '# compute processes'
 nvidia-smi --query-compute-apps=gpu_uuid,pid,used_memory,name --format=csv,noheader || true
 

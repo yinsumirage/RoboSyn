@@ -62,6 +62,38 @@ mkdir -p -- /data/RoboSyn/control /data/RoboSyn/platform /data/RoboSyn/data /dat
 远端 `/data/RoboSyn` 顶层恰好包含 `control/`、`platform/`、`data/`、`runs/` 四个空目录。
 这是本轮唯一新增的远端持久状态；未 clone 仓库、未安装环境、未下载数据、未占用 GPU。
 
+## Git 与 Docker 前置检查（2026-08-04）
+
+本地同步关系：
+
+- 控制仓库 `origin=https://github.com/yinsumirage/RoboSyn.git`，`main` 已推送；
+- 平台仓库 `origin=https://github.com/yinsumirage/RoboSynChallenge.git`；
+- 平台 `origin/main`、`upstream/main` 与本地 HEAD 均为
+  `56c4f4c8a77ae6004b64d92696cdf9c909761987`。
+
+dual4090 的 Docker Engine/Server 均为 29.2.1，`docker info` 显示 `nvidia` runtime 已注册，
+当时 2 个容器均为 stopped。尚未运行具体 CUDA/比赛镜像，因此不能把 runtime 注册写成
+GPU 容器 smoke 已通过。
+
+远端 GitHub HTTPS 经现有代理不稳定：一次明确返回
+`HTTP/2 stream 1 was not closed cleanly`，强制 HTTP/1.1 后仍长时间卡在
+`git-remote-https`。未修改系统代理或全局 Git 配置。恢复路径为：
+
+1. 控制仓库通过本地完整 Git bundle 上传；显式从 `origin/main` checkout 后，本地/远端
+   均为 `fc59b3c831386f269af9f2c79bbf6ff3026b4233`；
+2. 平台首次 bundle 来自浅克隆，缺少 merge parent `796f9b...`，远端拒绝 checkout；
+3. 本地执行 `fetch --unshallow` 后共有 154 commits，再生成完整 bundle，远端成功展开
+   2014 个工作树文件并固定为 `56c4f4c8...`；
+4. dual4090 已有 GitHub SSH 身份 `Ashnne`，对两个用户仓库的 `ls-remote` 与实际 fetch
+   均通过；远端 `origin`/`upstream` 随后切换为 SSH URL，两个仓库设置 `pull.ff=only`。
+
+远端运行副本只用于 fetch/pull 和执行，不作为开发/推送来源。远端临时脚本和 bundle 已
+删除；`data/`、`runs/` 仍为空，无环境安装、数据下载或 GPU 任务。
+
+完成一次真实的“本地 push → 远端 `pull --ff-only`”后冻结本里程碑。下一篇记录从
+EmbodiChain/容器安装和真实 `click_bell` headless smoke 开始；该里程碑内的安装修复
+继续写在同一篇新记录，而不按每次命令拆分。
+
 ## 结论
 
 机器资源足以开始 ACT 单任务闭环。π0.5 LoRA 的官方 `>46 GB` 建议在单卡 49,140 MiB

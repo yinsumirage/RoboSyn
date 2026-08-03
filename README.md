@@ -42,5 +42,8 @@ OpenPI、大型数据、checkpoint 和运行产物保持独立。
 
 - 官方平台本地固定在 `56c4f4c8a77ae6004b64d92696cdf9c909761987`。
 - dual4090 只读检查通过；两张卡均报告 `49140 MiB`，GPU1 当时空闲。
-- 远端已创建空目录 `/data/RoboSyn/{control,platform,data,runs}`，尚未 clone 仓库或写入数据。
+- 控制仓库已推送到用户 `origin`；平台工作树的 `origin` 为用户 fork，`upstream` 为官方。
+- 远端 `/data/RoboSyn/control` 与 `platform` 已 clone，均使用 GitHub SSH 和
+  `pull.ff=only`；`data/` 与 `runs/` 仍为空。
+- Docker Engine 29.2.1 正常，已注册 `nvidia` runtime；尚未验证具体比赛镜像的 GPU 注入。
 - 尚未安装 RoboSyn 环境、下载比赛数据、启动训练或产出本地分数。

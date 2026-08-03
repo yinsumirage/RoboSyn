@@ -8,7 +8,7 @@
 - [ ] 完成报名；成员名单提交前人工确认。
 - [ ] 发送并保存[规则确认邮件](organizer-questions.md)的回复。
 - [x] 本地官方平台固定为 `56c4f4c8a77ae6004b64d92696cdf9c909761987`。
-- [ ] 为本控制仓库配置私有 `origin`；为平台工作树配置
+- [x] 为本控制仓库配置 `origin`；为平台工作树配置
   `origin=用户 fork`、`upstream=官方仓库`。
 
 门：任务数、提交限制、评分/计时和官方运行资源中的未知项有书面记录；不等待全部回复也可
@@ -16,13 +16,16 @@
 
 ## M1：远端隔离环境与单 episode 仿真
 
-1. 创建 `/data/RoboSyn/{control,platform,data,runs}`，将两个本地仓库分别同步到
-   `control/` 和 `platform/`。
-2. 单独 clone `EmbodiChain` 并固定 `v0.2.3`；不改现有 OpenPI/Isaac/TRONCamp 环境。
-3. 优先使用官方 `dexforce/embodichain:ubuntu22.04-cuda12.8` 容器，镜像和 HTTP
+- [x] 创建 `/data/RoboSyn/{control,platform,data,runs}`，将两个本地仓库分别同步到
+  `control/` 和 `platform/`。
+- [ ] 单独 clone `EmbodiChain` 并固定 `v0.2.3`；不改现有 OpenPI/Isaac/TRONCamp 环境。
+- [ ] 优先使用官方 `dexforce/embodichain:ubuntu22.04-cuda12.8` 容器，镜像和 HTTP
    `extra-index-url` 先记录 digest/实际下载来源。
-4. 在物理 GPU1 上运行 import、Vulkan/headless 和
+- [ ] 在物理 GPU1 上运行 import、Vulkan/headless 和
    `click_bell random --max_episodes 1` smoke。
+
+已验证 Docker Engine 29.2.1 和 `nvidia` runtime 注册；这不等于比赛镜像内 GPU、Vulkan
+或 headless 仿真已经通过。
 
 门：真实退出码 0、保存一条 LeRobot 轨迹、日志和视频/渲染证据存在、GPU 释放。仅 import
 通过不算完成。
